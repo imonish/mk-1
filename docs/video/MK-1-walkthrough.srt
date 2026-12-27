@@ -1,0 +1,343 @@
+1
+00:00:00,500 --> 00:00:01,695
+Hi, and welcome.
+
+2
+00:00:02,015 --> 00:00:07,775
+This is MK-1, a private AI chat website built by Monish for friends and family.
+
+3
+00:00:08,095 --> 00:00:15,220
+In the next few minutes, I'll show you what it does, how it was built, how it's deployed, and what we found when we checked its security.
+
+4
+00:00:16,620 --> 00:00:17,985
+This is the home page.
+
+5
+00:00:18,305 --> 00:00:24,748
+It opens with a soft, animated sky, and a chat box right in the middle, so you can start straight away.
+
+6
+00:00:25,068 --> 00:00:28,375
+Anyone can join with just a username and a password.
+
+7
+00:00:29,775 --> 00:00:31,610
+Here's how the pieces fit together.
+
+8
+00:00:31,930 --> 00:00:34,788
+Your browser runs the website, built with React.
+
+9
+00:00:35,108 --> 00:00:39,439
+Every message goes to a small Python server, built with FastAPI.
+
+10
+00:00:39,759 --> 00:00:45,988
+That server holds the secret keys, saves chats in a database, and talks to NVIDIA's AI models.
+
+11
+00:00:46,308 --> 00:00:50,490
+The keys never reach the browser, so nobody can copy them from the page.
+
+12
+00:00:51,890 --> 00:00:53,575
+Here's a real conversation.
+
+13
+00:00:53,895 --> 00:00:57,714
+Answers stream in word by word, so you never stare at a blank screen.
+
+14
+00:00:58,034 --> 00:01:01,959
+They're kept short on purpose, usually under a hundred and twenty words.
+
+15
+00:01:03,359 --> 00:01:08,138
+Open the Thinking section, and you can see how the model reasoned its way to the answer.
+
+16
+00:01:08,458 --> 00:01:15,348
+There's a Stop button if you change your mind, and every chat is saved in the sidebar, where you can rename or delete it.
+
+17
+00:01:16,748 --> 00:01:18,967
+The button in the chat box picks a model.
+
+18
+00:01:19,287 --> 00:01:25,153
+There's one for everyday questions, one for coding, translation, AI images, and AI video.
+
+19
+00:01:25,473 --> 00:01:30,465
+Video shows as not available yet, because NVIDIA hasn't opened it for this key.
+
+20
+00:01:30,785 --> 00:01:33,431
+It switches on by itself the moment they do.
+
+21
+00:01:34,831 --> 00:01:38,906
+In Coding mode, you get working code first, then a short explanation.
+
+22
+00:01:39,226 --> 00:01:46,671
+If NVIDIA's free queue is busy, MK-1 quietly asks a backup model as well, and whichever answers first wins.
+
+23
+00:01:48,071 --> 00:01:52,999
+Ask for a diagram, and you get a real flowchart, drawn right inside the answer.
+
+24
+00:01:53,319 --> 00:01:56,604
+Code is highlighted, and tables and lists display neatly.
+
+25
+00:01:58,004 --> 00:02:04,852
+Translation uses NVIDIA's Riva model, covering English and 36 other languages, including Hindi.
+
+26
+00:02:05,172 --> 00:02:06,921
+Testing taught us a few tricks.
+
+27
+00:02:07,241 --> 00:02:10,676
+It translates one line at a time, so nothing gets dropped.
+
+28
+00:02:10,996 --> 00:02:15,732
+And between two non-English languages, it goes through English, to keep the meaning.
+
+29
+00:02:16,052 --> 00:02:22,495
+When we recorded this video, NVIDIA's translation service wasn't responding, so it's shown here as a summary.
+
+30
+00:02:23,895 --> 00:02:27,628
+AI Image paints pictures from your words, using the FLUX model.
+
+31
+00:02:27,948 --> 00:02:30,807
+You can also upload a photo and ask for a change.
+
+32
+00:02:31,127 --> 00:02:34,668
+A vision model describes it, and FLUX draws the new version.
+
+33
+00:02:34,988 --> 00:02:42,754
+When we recorded, NVIDIA's filter was blocking every picture for this key, even a simple apple, so this one is a summary too.
+
+34
+00:02:44,154 --> 00:02:45,370
+There are two themes.
+
+35
+00:02:45,690 --> 00:02:48,698
+A cloudy daylight sky, and a moonlit night sky.
+
+36
+00:02:49,018 --> 00:02:53,349
+Settings also let people reduce motion, if animations bother them.
+
+37
+00:02:54,749 --> 00:02:59,677
+And the whole site works on a phone, with menus that never get cut off on small screens.
+
+38
+00:03:01,077 --> 00:03:02,805
+The owner has an admin area.
+
+39
+00:03:03,125 --> 00:03:08,480
+The People page lists every account, how and when it joined, and when it was last used.
+
+40
+00:03:08,800 --> 00:03:15,242
+From here, the owner can add someone, reset a password, turn an account off, or delete it along with its chats.
+
+41
+00:03:15,562 --> 00:03:17,866
+The names you see here are sample data.
+
+42
+00:03:19,266 --> 00:03:25,517
+The admin page also records every sign-in attempt, right or wrong, with the device it came from.
+
+43
+00:03:25,837 --> 00:03:28,205
+Each person gets fifty messages a day.
+
+44
+00:03:28,525 --> 00:03:33,090
+And after ten wrong passwords, logins for that name pause for fifteen minutes.
+
+45
+00:03:34,490 --> 00:03:35,621
+Now, the models.
+
+46
+00:03:35,941 --> 00:03:48,677
+MK-1 was designed around NVIDIA Nemotron 3 Ultra, a huge mixture of experts model, with five hundred and fifty billion parameters, using about fifty five billion at a time.
+
+47
+00:03:48,997 --> 00:03:54,757
+Recently, NVIDIA stopped serving Ultra to this account, and requests came back as not found.
+
+48
+00:03:55,077 --> 00:04:05,850
+So we tested what the key can still reach, and moved chat and coding to Nemotron 3.5 Super, a hundred and twenty billion parameter model that can also see pictures.
+
+49
+00:04:06,170 --> 00:04:09,647
+Riva handles translation, and FLUX makes the images.
+
+50
+00:04:11,047 --> 00:04:14,631
+Free AI models get busy, so reliability was built in.
+
+51
+00:04:14,951 --> 00:04:19,900
+When a model is busy, MK-1 retries, and asks a backup at the same time.
+
+52
+00:04:20,220 --> 00:04:24,679
+Image requests are asked again every twenty seconds, for up to three minutes.
+
+53
+00:04:24,999 --> 00:04:29,436
+And answers are saved while they stream, so a server restart doesn't lose them.
+
+54
+00:04:30,836 --> 00:04:32,201
+Here's how it was built.
+
+55
+00:04:32,521 --> 00:04:38,665
+The website uses React, TypeScript, Vite, and Tailwind, with Three.js drawing the sky.
+
+56
+00:04:38,985 --> 00:04:43,273
+The backend is Python and FastAPI, with SQLite for storage.
+
+57
+00:04:43,593 --> 00:04:45,620
+Along the way, we made some choices.
+
+58
+00:04:45,940 --> 00:04:52,788
+Answers were made shorter, from about a hundred and ninety words down to forty, and replies became twice as fast.
+
+59
+00:04:53,108 --> 00:04:57,737
+An early coding model was removed, because it took up to ninety seconds per answer.
+
+60
+00:04:59,137 --> 00:05:01,036
+Deployment is completely free.
+
+61
+00:05:01,356 --> 00:05:07,884
+MK-1 runs around the clock on alwaysdata's free plan, so the owner's computer can stay off.
+
+62
+00:05:08,204 --> 00:05:10,209
+Updating takes one double click.
+
+63
+00:05:10,529 --> 00:05:17,974
+The deploy script builds the website, uploads everything over a secure connection, and waits until the new version is live.
+
+64
+00:05:18,294 --> 00:05:21,814
+The database and uploaded pictures are never overwritten.
+
+65
+00:05:23,214 --> 00:05:24,494
+Next, security.
+
+66
+00:05:24,814 --> 00:05:26,521
+Plenty is already done right.
+
+67
+00:05:26,841 --> 00:05:31,171
+Passwords are salted and hashed, two hundred and forty thousand times over.
+
+68
+00:05:31,491 --> 00:05:33,817
+Login cookies can't be read by scripts.
+
+69
+00:05:34,137 --> 00:05:37,379
+Every chat and every picture is checked against its owner.
+
+70
+00:05:37,699 --> 00:05:41,241
+Uploads are size limited, and checked to really be pictures.
+
+71
+00:05:41,561 --> 00:05:43,758
+And the site sends standard safety headers.
+
+72
+00:05:45,158 --> 00:05:48,123
+But we also found real issues, ranked by risk.
+
+73
+00:05:48,443 --> 00:05:56,486
+Most important, the owner's phone number and email are built into the website's public code, so anyone can find them, without logging in.
+
+74
+00:05:56,806 --> 00:06:03,206
+Second, Sign-up is fully open, so a stranger could make many accounts, and use up the NVIDIA credits.
+
+75
+00:06:03,526 --> 00:06:09,734
+Third, anyone who knows the admin's username can lock the owner out, by typing ten wrong passwords.
+
+76
+00:06:10,054 --> 00:06:19,803
+Smaller issues include usernames that can be discovered, a short minimum password, no content security policy, and login history that grows forever.
+
+77
+00:06:20,123 --> 00:06:23,195
+Each one has a suggested fix in the security notes.
+
+78
+00:06:24,595 --> 00:06:27,347
+Finally, the project folder has been tidied up.
+
+79
+00:06:27,667 --> 00:06:29,224
+Backend holds the server.
+
+80
+00:06:29,544 --> 00:06:30,931
+Web holds the website.
+
+81
+00:06:31,251 --> 00:06:33,192
+Deploy holds the upload script.
+
+82
+00:06:33,512 --> 00:06:36,755
+Docs holds these notes, the screenshots, and this video.
+
+83
+00:06:37,075 --> 00:06:40,403
+And legacy keeps the very first version, for reference.
+
+84
+00:06:41,803 --> 00:06:43,019
+That's MK-1.
+
+85
+00:06:43,339 --> 00:06:47,307
+A fast, friendly, and free AI chat, built for the people who matter.
+
+86
+00:06:47,627 --> 00:06:48,928
+Thanks for watching.
