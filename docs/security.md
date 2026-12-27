@@ -6,7 +6,7 @@ Reviewed on 2026-12-27 by reading the backend and website code, and by checking 
 
 | # | Risk | Issue | Effort to fix |
 | --- | --- | --- | --- |
-| 1 | 🔴 High | Owner's phone number and email are in the public JavaScript | 10 minutes |
+| 1 | ✅ Fixed | Owner's phone number and email were in the public JavaScript | Done 2026-12-27 |
 | 2 | 🔴 High | Open sign-up with no limits lets strangers spend the NVIDIA credits | 30 minutes |
 | 3 | 🟠 Medium | Anyone can lock the admin out with 10 wrong passwords | 30 minutes |
 | 4 | 🟠 Medium | Usernames can be discovered | 15 minutes |
@@ -18,7 +18,9 @@ Reviewed on 2026-12-27 by reading the backend and website code, and by checking 
 
 ---
 
-## 1. Phone number and email are in the public JavaScript (High)
+## 1. Phone number and email were in the public JavaScript (Fixed)
+
+**Status:** fixed on 2026-12-27. Both values were removed from `web/src/config.ts`, the About page and home page now hide empty contact links, and the live site was redeployed.
 
 **What:** `web/src/config.ts` holds the owner's phone number and email. The comment says the phone is "shown ONLY on the About page after login", but the build puts them in the website's JavaScript file. Anyone can download that file from the live site without logging in.
 

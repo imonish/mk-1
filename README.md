@@ -172,7 +172,7 @@ flowchart LR
 - Full first-time setup: [deploy/README.md](deploy/README.md).
 - Server logs: run `deploy-mk1.bat logs`.
 
-> **Note:** the live site still uses the old Nemotron 3 Ultra setting until the next deploy. Run `deploy-mk1.bat` to send the model change online.
+> The live site was updated on 2026-12-27 and runs Nemotron 3.5 Super.
 
 ---
 
@@ -184,7 +184,7 @@ flowchart LR
 
 | Risk | Issue |
 |---|---|
-| 🔴 High | The owner's phone number and email are in the public JavaScript, readable without logging in |
+| ✅ Fixed | The owner's phone number and email were in the public JavaScript. Removed on 2026-12-27 |
 | 🔴 High | Sign-up is open with no limits, so strangers can make many accounts and spend the NVIDIA credits |
 | 🟠 Medium | Anyone who knows the admin's username can lock the owner out with 10 wrong passwords |
 | 🟠 Medium | Usernames can be discovered through sign-up and login timing |

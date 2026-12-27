@@ -59,7 +59,7 @@ MK-1 is Monish's own AI chat website, a ChatGPT-style site that runs on NVIDIA's
 
 ## 2026-12-27: model switch, tidy-up, README and video
 
-- **Nemotron 3 Ultra stopped working for this key.** NVIDIA still lists it, but every request returns 404 "not found for account". In `backend/.env`, `LLM_MODEL` and `CODING_MODEL` now use `nvidia/nemotron-3.5-super-vl-120b-a12b`, and `LLM_NAME=Nemotron 3.5 Super`. The Ultra lines are kept as comments. **The live site still has the old setting until the next deploy.**
+- **Nemotron 3 Ultra stopped working for this key.** NVIDIA still lists it, but every request returns 404 "not found for account". In `backend/.env`, `LLM_MODEL` and `CODING_MODEL` now use `nvidia/nemotron-3.5-super-vl-120b-a12b`, and `LLM_NAME=Nemotron 3.5 Super`. The Ultra lines are kept as comments. Deployed to the live site on 2026-12-27.
 - **NVIDIA-side problems seen the same day:** Riva Translate timed out on every request, and FLUX returned `CONTENT_FILTERED` for every prompt, even "a red apple". Nothing in MK-1's code caused these. Check again before changing anything.
 - **Folders were reorganized:** `MK-1/MK-1/` became `web/`, `frontend/` became `legacy/nemotron-chat-v1/`, and this file moved to `docs/`. `backend/serve.py` and `deploy/deploy.py` were updated to match, and a fresh build was checked.
 - **New docs:** `README.md` (illustrated overview), `docs/security.md` (security review), `docs/images/` (screenshots), and `docs/video/` (narrated walkthrough, subtitles, narration script).
@@ -110,7 +110,7 @@ MK-1 is Monish's own AI chat website, a ChatGPT-style site that runs on NVIDIA's
 - **Server layout:** everything is in `~/mk1` (code, `site/`, `venv/`, `.env`, `mk1.db`, `media/`). The database and uploaded pictures are never replaced by a deploy.
 
 ## Open questions for Monish
-- Fix the security findings in `docs/security.md`? The top one: the phone number and email in `web/src/config.ts` are readable in the public JavaScript.
+- Fix the remaining security findings in `docs/security.md`? Phone and email were removed on 2026-12-27; open sign-up is the biggest one left.
 - Should your email and phone number stay on the About page and in the landing page footer?
 - Should sign-up stay open? Anyone can make an account and use the NVIDIA keys (50 messages a day each).
 - AI Video waits on NVIDIA. Nothing to do until they enable Cosmos for the key.
